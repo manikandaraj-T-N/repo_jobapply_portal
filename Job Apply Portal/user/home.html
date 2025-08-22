@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page | ManiPortal</title>
+
+    <!-- css -->
+     <link rel="stylesheet" href="../assets/css/index.css">
+     <link rel="stylesheet" href="../assets/css/home.css">
+</head>
+<body>
+
+     <header>
+    <h2>ManiPortal</h2>
+
+
+    <div id="profile-loggedin-user">
+    </div>
+
+    <button id="darkModeToggle">🌙</button>
+
+    <div class="logout-applied">
+         <a id="home-link" href="../user/myapplication.html">Applied Jobs</a>
+         <button id="logoutBtn">Logout</button>
+    </div>
+   
+  </header>
+
+    <!-- <div id="jobs-container"></div> -->
+
+
+<section class="filter-input">
+  <input type="text" id="searchInput" placeholder="Search by title or location">
+  <select id="filterCategory">
+    <option value="">All Categories</option>
+    <option value="IT">IT</option>
+    <option value="Finance">Finance</option>
+    <option value="Marketing">Marketing</option>
+    <option value="HR">HR</option>
+  </select>
+</section>
+
+<div id="jobsList" class="jobs-grid"></div>
+
+
+
+    <!-- ===========js=============== -->
+     
+
+<!-- <script>
+  // Get logged in user
+  let currentUser = JSON.parse(localStorage.getItem("maniportal_loggedinUser"));
+  let jobs = JSON.parse(localStorage.getItem("maniportal_alljobs")) || [];
+
+
+
+  // Get applied jobs for current user
+  let appliedKey = `maniportal_jobs_${currentUser.name}`;
+  let appliedJobs = JSON.parse(localStorage.getItem(appliedKey)) || [];
+
+  let container = document.getElementById("jobs-container");
+  container.innerHTML = "";
+
+  jobs.forEach(job => {
+    let jobDiv = document.createElement("div");
+    jobDiv.classList.add("job-card");
+
+    // unique button id for each job
+    let btnId = `apply-btn-${job.id}`;
+
+    // check if already applied
+    let alreadyApplied = appliedJobs.some(j => j.id === job.id);
+
+    jobDiv.innerHTML = `
+      <h3>${job.title}</h3>
+      <p>${job.description}</p>
+      <p><strong>${job.company}</strong> | ${job.location} | 💰${job.salary}</p>
+      <button id="${btnId}" onclick="applyJob(${job.id})" ${alreadyApplied ? "disabled" : ""}>
+        ${alreadyApplied ? "Applied" : "Apply"}
+      </button>
+    `;
+    container.appendChild(jobDiv);
+  });
+
+  // Apply Job Function
+  function applyJob(jobId) {
+    let appliedJobs = JSON.parse(localStorage.getItem(appliedKey)) || [];
+
+    // Find job from all jobs
+    let job = jobs.find(j => j.id === jobId);
+
+    // Prevent duplicate apply
+    if (appliedJobs.some(j => j.id === jobId)) {
+      alert("You already applied for this job.");
+      return;
+    }
+
+    appliedJobs.push(job);
+    localStorage.setItem(appliedKey, JSON.stringify(appliedJobs));
+    alert("Job Applied Successfully!");
+
+    // Change button state
+    let btn = document.getElementById(`apply-btn-${jobId}`);
+    btn.innerText = "Applied";
+    btn.disabled = true;
+  }
+
+// filter jobs
+const jobsList = document.getElementById("jobsList");
+const searchInput = document.getElementById("searchInput");
+const filterCategory = document.getElementById("filterCategory");
+
+function renderJobs(filteredJobs = jobs) {
+    jobsList.innerHTML = "";
+    if (filteredJobs.length === 0) {
+        jobsList.innerHTML = "<p>No jobs found.</p>";
+        return;
+    }
+    filteredJobs.forEach(job => {
+        const div = document.createElement("div");
+        div.classList.add("job-card");
+        div.innerHTML = `
+            <h3>${job.title}</h3>
+            <p><b>Location:</b> ${job.location}</p>
+            <p><b>Category:</b> ${job.category}</p>
+            <p>${job.description}</p>
+        `;
+        jobsList.appendChild(div);
+    });
+}
+
+// Filter on search or category change
+searchInput.addEventListener("input", applyFilters);
+filterCategory.addEventListener("change", applyFilters);
+
+function applyFilters() {
+    const searchText = searchInput.value.toLowerCase();
+    const selectedCategory = filterCategory.value;
+
+    const filteredJobs = jobs.filter(job =>
+        (job.title.toLowerCase().includes(searchText) ||
+         job.location.toLowerCase().includes(searchText)) &&
+        (selectedCategory === "" || job.category === selectedCategory)
+    );
+
+    renderJobs(filteredJobs);
+}
+
+renderJobs();
+
+
+
+</script> -->
+
+  <script src="../assets/js/index.js"></script>
+  <script src="../assets/js/home.js"></script>
+
+
+</body>
+</html>

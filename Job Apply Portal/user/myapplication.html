@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Application | ManiPortal</title>
+
+    <!-- css -->
+     <link rel="stylesheet" href="../assets/css/index.css">
+     <link rel="stylesheet" href="../assets/css/myapplication.css">
+</head>
+<body>
+
+   <header>
+    <h2>Applied Jobs</h2>
+
+     <div id="profile-loggedin-user">
+    </div>
+
+    <button id="darkModeToggle">🌙</button>
+
+
+     <div class="logout-home">
+        <a id="home-link" href="../user/home.html">Home</a>
+         <button id="logoutBtn">Logout</button>
+    </div>
+
+    
+  </header>
+
+  <main>
+<div id="applied-jobs-container"></div>
+  </main>
+
+
+
+
+  <!-- =================js========================= -->
+<script>
+  let currentUser = JSON.parse(localStorage.getItem("maniportal_loggedinUser"));
+  let appliedKey = `maniportal_jobs_${currentUser.name}`;
+  let appliedJobs = JSON.parse(localStorage.getItem(appliedKey)) || [];
+
+  let container = document.getElementById("applied-jobs-container");
+
+  if (appliedJobs.length === 0) {
+    container.innerHTML = "<p>No jobs applied yet.</p>";
+  } else {
+    appliedJobs.forEach(job => {
+      let div = document.createElement("div");
+      div.classList.add("job-card");
+      div.innerHTML = `
+        <h3>${job.title}</h3>
+        <p>${job.description}</p>
+        <p><strong>${job.company}</strong> | ${job.location} | 💰${job.salary}</p>
+      `;
+      container.appendChild(div);
+    });
+  }
+</script>
+
+<script src="../assets/js/index.js"></script>
+</body>
+</html>

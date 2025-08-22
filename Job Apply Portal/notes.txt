@@ -1,0 +1,67 @@
+Pre-saved accounts you can use immediately:
+
+Admin:
+Email → admin@portal.com
+Password → 1234
+
+User:
+Email → user@portal.com
+Password → 1234
+
+
+=============================Suggested Enhancements======================
+1. Job Management
+
+Admin should be able to edit/delete jobs.
+
+Add job categories (IT, Finance, Marketing, etc.).
+
+Add search and filter (by title, location, category).
+
+2. User Features
+
+Profile Page – where users can update email, password, resume.
+
+Save for Later / Wishlist – users can bookmark jobs without applying.
+
+Notifications / Alerts – show banner like “New jobs added today”.
+
+Withdraw Application – option to remove a job from maniportal_jobs_<username>.
+
+3. Application Management
+
+Store extra details in applied jobs:
+
+Applied Date
+
+Application Status (Applied, Under Review, Shortlisted, Rejected, Hired)
+
+Admin can update status for each user’s application.
+
+4. UI/UX Improvements
+
+Attractive cards/grid view for jobs instead of plain lists.
+
+Pagination or infinite scroll for jobs list.
+
+Responsive design for mobile users.
+
+Add dark mode toggle 🌙.
+
+5. Security & Validation
+
+Prevent duplicate jobs.
+
+Validate job input fields (salary, experience, etc.).
+
+Stronger password validation in register page.
+
+6. Future Expansion
+
+Resume upload (store in localStorage/IndexedDB).
+
+Interview scheduling (calendar integration).
+
+Analytics Dashboard (for admin – number of applicants per job).
+
+Export applications (CSV/PDF for admin).
